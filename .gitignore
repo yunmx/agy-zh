@@ -1,0 +1,17 @@
+*.asar
+*.asar.unpacked/
+*.app/
+main.js
+**/main.js
+*.dmg
+*.pkg
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+/private/
+/screenshots/
+/reports/
+*.backup-*.json
