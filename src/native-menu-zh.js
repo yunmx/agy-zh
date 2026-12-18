@@ -55,7 +55,20 @@
     'Copy Link Address': '复制链接地址',
     'Copy Image Address': '复制图片地址',
     'Copy Message': '复制消息',
+    'Copy as Markdown': '复制为 Markdown',
+    'Copy Code': '复制代码',
     'Copy Selection': '复制选中内容',
+    'Undo to Here': '撤销到此处',
+    'Undo to this point': '撤销到此处',
+    'just now': '刚刚',
+    'Just now': '刚刚',
+    'Edit': '编辑',
+    'Quote': '引用',
+    'Quote Selection': '引用选中内容',
+    'Add to Chat': '添加到对话',
+    'Add to Chat/Quote': '添加到对话/引用',
+    'Ask a side question': '发起旁白提问',
+    'New Side Question': '新建旁白提问',
     'Copy Trajectory ID': '复制轨迹 ID',
     'Copy Project Name': '复制项目名称',
     'Copy Workspace Name': '复制工作区名称',
@@ -111,10 +124,16 @@
     'Stop': '停止',
     'Deny && Stop': '拒绝并停止'
   });
+  const translateLabel = s => {
+    if (labels[s]) return labels[s];
+    const m = s.match(/^((?:\d+\s*(?:mo|[wdhmsy])\s*)+) ago$/);
+    if (m) return m[1].replace(/(\d+)\s*(mo|[wdhmsy])/g, (_, n, u) => n + ({mo:'个月',w:'周',d:'天',h:'小时',m:'分钟',s:'秒',y:'年'}[u])) + '前';
+    return s;
+  };
   const translateItem = item => {
     if (!item || typeof item !== 'object') return item;
     const next = {...item};
-    if (typeof next.label === 'string' && labels[next.label]) next.label = labels[next.label];
+    if (typeof next.label === 'string') next.label = translateLabel(next.label);
     if (Array.isArray(next.submenu)) next.submenu = next.submenu.map(translateItem);
     return next;
   };
