@@ -1,4 +1,4 @@
-// ===== Antigravity-ZH 2.37.0 Codex 风格用户消息 =====
+// ===== Antigravity-ZH 2.41.3 Codex 风格用户消息 =====
 (() => {
   if(window.top!==window||!['127.0.0.1','localhost','[::1]'].includes(location.hostname))return;
   const STYLE_ID = 'agy-zh-codex-user-bubbles-v022';

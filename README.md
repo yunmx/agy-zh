@@ -1,12 +1,12 @@
 # agy-zh · Antigravity 简体中文增强工具
 
-![Beta](https://img.shields.io/badge/version-0.2.6--beta-blue) ![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-lightgrey) ![License](https://img.shields.io/badge/license-MIT-green)
+![Beta](https://img.shields.io/badge/version-0.2.7--beta-blue) ![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-lightgrey) ![License](https://img.shields.io/badge/license-MIT-green)
 
 为 Google Antigravity 提供本地简体中文界面及使用体验增强。**非官方社区项目**，不包含、下载或分发 Google 原版应用、ASAR 或前端程序，不提供模型或订阅权益。
 
 ## 功能
 
-- 1,401 条内置中文词条及动态翻译规则，覆盖设置、模型、额度、权限、浏览器、语音等。
+- 2,877 条内置中文词条及动态翻译规则，覆盖设置、模型、额度、权限、浏览器、计算机使用、远程控制、语音等。
 - Codex 风格蓝色用户消息气泡（浅色/深色主题）。
 - 本地文件链接右键菜单：打开、打开方式、另存为、复制路径/文本、Finder 定位。SSH 窗口禁用本地文件菜单。
 - 外置 JSON 词库，支持增量合并、备份和窗口内重新加载。
@@ -18,12 +18,12 @@
 | 项目 | 要求 |
 | --- | --- |
 | 操作系统 | macOS Apple Silicon（arm64，原生终端） |
-| 官方应用 | `/Applications/Antigravity.app`，2.37.0 特定构建 |
+| 官方应用 | `/Applications/Antigravity.app`，2.41.3 特定构建 |
 | Node.js | ≥ 22.12，建议 Node 22 LTS，包含 npm/npx |
 | Python | Python 3 |
 | 其他 | Git、macOS 自带签名工具、安装时管理员权限 |
 
-当前仅支持官方 2.37.0 已分析的 ASAR 头部 SHA-256：`907ccbf55283c856f17ea52507388403564c82f1de79b5259b4a756269cfe68e`。版本相同但构建不同也会停止。Intel Mac、Windows、Linux 暂不支持。首次检查可能需要联网获取固定版本 `@electron/asar@4.1.0`（仅查询摘要状态）；请使用可信 npm 源。若检查不通过，不要绕过。
+当前仅支持官方 2.41.3 已分析的 ASAR 头部 SHA-256：`7d06ffb61a7d30cfdf572c22c0d994c8164cc3caf1112a2c9cc6294330717099`。版本相同但构建不同也会停止。Intel Mac、Windows、Linux 暂不支持。首次检查可能需要联网获取固定版本 `@electron/asar@4.1.0`（仅查询摘要状态）；请使用可信 npm 源。若检查不通过，不要绕过。
 
 **风险提示：** 本工具复制官方应用后修改副本，并使用本地 ad-hoc 签名，副本不再拥有 Google 原始签名/公证状态。不会关闭完整性校验或系统安全功能。原版应用保留，但两个版本仍使用相同 Bundle ID，可能共享用户数据、登录状态和更新设置。请先备份重要项目，勿同时运行，不要从中文版内执行官方更新。部分功能、登录或系统信任可能受影响。此版本为 Beta，不保证完整汉化或跨版本兼容。
 
@@ -91,6 +91,7 @@ src/zh-patch.js              汉化、动态规则、采集面板
 src/message-bubble.js        消息气泡
 src/file-context-menu.js     文件右键入口
 src/native-file-actions.js   本地文件菜单 IPC
+src/native-menu-zh.js        原生右键菜单汉化
 src/locale-reader.js         外置词库只读加载 IPC
 tools/build-locale.py        将 JSON 词库注入内置模块
 tools/update-locale.py       独立词库更新
