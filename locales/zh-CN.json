@@ -732,6 +732,7 @@
   "Create with Prompt": "通过提示词创建",
   "Created a new branch on GitHub.": "已在 GitHub 上创建新分支。",
   "Created a new branch on Origin.": "已在 Origin 上创建新分支。",
+  "Creates a git worktree of this repository, with a working copy of its own.": "为此仓库创建一个独立的 Git 工作树及工作副本。",
   "Creates a local automation that runs on this computer": "创建在此计算机上运行的本地自动化任务",
   "Creating Fork...": "正在创建分支副本...",
   "Creating git worktree for the forked conversation...": "正在为分支对话创建 Git 工作树...",
