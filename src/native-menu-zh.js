@@ -1,4 +1,4 @@
-;/* agy-zh-native-menu 0.2.7-beta */
+;/* agy-zh-native-menu 0.2.8-beta */
 (() => {
   'use strict';
   const {Menu} = require('electron');

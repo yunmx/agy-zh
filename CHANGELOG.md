@@ -1,5 +1,11 @@
 # 更新日志
 
+## 0.2.8-beta（适配 Antigravity 2.42.0）
+
+- 适配官方 Antigravity 2.42.0（Electron 44.9.1）及对应 ASAR 头部校验值。
+- 新增原生右键菜单汉化模块（`src/native-menu-zh.js`），覆盖对话、项目、工作区、分栏等右键菜单。
+- 词库扩充至 2,891 条，补充侧边栏显示选项、模型说明浮层、思考强度（`Extra High`）、浏览器设置及本地权限/远程控制等文案。
+
 ## 0.2.7-beta（适配 Antigravity 2.41.3）
 
 - 适配官方 Antigravity 2.41.3（Electron 44.9.1）及对应 ASAR 头部校验值。

@@ -1,4 +1,4 @@
-;/* agy-zh external locale 0.2.6-beta: read-only fixed path */
+;/* agy-zh external locale 0.2.8-beta: read-only fixed path */
 (() => {
   'use strict';
   const {ipcMain,app}=require('electron');
@@ -6,7 +6,7 @@
   const {isAuthorizedHubMainFrameEvent}=require('./wcvIpcHandlers');
   const LIMIT=4*1024*1024;
   const authorized=event=>{
-    try{const u=new URL(event.senderFrame.url);return process.platform==='darwin'&&isAuthorizedHubMainFrameEvent(event)&&u.protocol==='https:'&&['127.0.0.1','localhost','[::1]'].includes(u.hostname);}
+    try{const u=new URL(event.senderFrame.url);return process.platform==='darwin'&&isAuthorizedHubMainFrameEvent(event)&&(u.protocol==='http:'||u.protocol==='https:')&&['127.0.0.1','localhost','[::1]'].includes(u.hostname);}
     catch{return false;}
   };
   ipcMain.handle('agy-zh:read-locale:024',async(event,...args)=>{

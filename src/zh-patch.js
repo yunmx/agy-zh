@@ -1,5 +1,5 @@
 
-;/* agy-zh-localization 0.2.7-beta | UI display only */
+;/* agy-zh-localization 0.2.8-beta | UI display only */
 (() => {
   'use strict';
   if (window.top !== window || !['127.0.0.1','localhost','[::1]'].includes(location.hostname)) return;

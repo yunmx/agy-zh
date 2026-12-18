@@ -1,5 +1,5 @@
 
-;/* agy-zh-local-file-actions 0.2.3-beta */
+;/* agy-zh-local-file-actions 0.2.8-beta */
 (() => {
   const {ipcMain, Menu, dialog, shell, clipboard, app} = require('electron');
   const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
@@ -10,7 +10,7 @@
   const LIMIT=2*1024*1024;
   const editorNames=[['VS Code','Visual Studio Code.app'],['Cursor','Cursor.app'],['IntelliJ IDEA','IntelliJ IDEA.app'],['Sublime Text','Sublime Text.app'],['文本编辑','TextEdit.app']];
   function editors(){const roots=['/Applications',path.join(os.homedir(),'Applications'),'/System/Applications'];return editorNames.flatMap(([label,name])=>{const p=roots.map(r=>path.join(r,name)).find(p=>fs.existsSync(p));return p?[{label,p}]:[];});}
-  function localOrigin(raw){try{const u=new URL(raw);return u.protocol==='https:'&&['127.0.0.1','localhost','[::1]'].includes(u.hostname);}catch{return false;}}
+  function localOrigin(raw){try{const u=new URL(raw);return (u.protocol==='http:'||u.protocol==='https:')&&['127.0.0.1','localhost','[::1]'].includes(u.hostname);}catch{return false;}}
   ipcMain.handle('agy-zh:local-file-menu:020', async (event, uri)=>{
     if(process.platform!=='darwin'||!isAuthorizedHubMainFrameEvent(event)||!localOrigin(event.senderFrame.url)||typeof uri!=='string'||uri.length>8192)return false;
     const win=resolveHubWindowFromWebContents(event.sender);

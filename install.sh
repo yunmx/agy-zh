@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Antigravity-ZH 0.2.7-beta — 简体中文与功能增强测试版
-# 仅针对官方 Antigravity 2.41.3 / macOS Apple Silicon，默认只读检查。
+# Antigravity-ZH 0.2.8-beta — 简体中文与功能增强测试版
+# 仅针对官方 Antigravity 2.42.0 / macOS Apple Silicon，默认只读检查。
 # Electron 41+ 通过固定版本的 @electron/asar 查询额外摘要状态，首次可能需要网络。
 # 不修改官方 App 或用户数据，不包含原版程序。
 set -euo pipefail
@@ -9,7 +9,7 @@ OFFICIAL=/Applications/Antigravity.app
 DEST=/Applications/Antigravity-ZH.app
 INFO="$OFFICIAL/Contents/Info.plist"
 ASAR="$OFFICIAL/Contents/Resources/app.asar"
-EXPECTED_VERSION=2.41.3
+EXPECTED_VERSION=2.42.0
 MODE="${1:---check}"
 fail(){ echo "错误：$*" >&2; exit 1; }
 [[ $# -le 1 && ( "$MODE" == --check || "$MODE" == --install ) ]] || fail "用法：bash $0 --check 或 --install"
@@ -44,7 +44,7 @@ version="$(plist_get "$INFO" CFBundleShortVersionString)"
 identifier="$(plist_get "$INFO" CFBundleIdentifier)"
 echo "系统：$(sw_vers -productVersion) / $(uname -m)"
 echo "官方版：$version / $identifier"
-[[ "$version" == "$EXPECTED_VERSION" && "$identifier" == com.google.antigravity ]] || fail '官方版不符合 2.41.3 的目标条件。'
+[[ "$version" == "$EXPECTED_VERSION" && "$identifier" == com.google.antigravity ]] || fail '官方版不符合 2.42.0 的目标条件。'
 export AG_EXPECTED_VERSION="$EXPECTED_VERSION"
 codesign --verify --deep --strict "$OFFICIAL" || fail '官方 App 签名验证未通过。'
 codesign -dv --verbose=4 "$OFFICIAL" >"$WORK/signature" 2>&1
@@ -62,8 +62,8 @@ check_digest_off(){
   if (( major < 41 )); then return 0; fi
   command -v npx >/dev/null || fail '缺少 npx；请先使用 nvm use 22。'
   node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=12)?0:1)' || fail '完整性摘要查询需要 Node.js 22.12.0 或以上。请先 nvm use 22。'
-  if ! status="$(NO_COLOR=1 FORCE_COLOR=0 npx --yes @electron/asar@4.1.0 integrity-digest status "$bundle")"; then
-    fail '无法查询 Electron 内嵌摘要状态；不修改应用。'
+  if ! status="$(NO_COLOR=1 FORCE_COLOR=0 npm_config_loglevel=error npx --yes @electron/asar@4.1.0 integrity-digest status "$bundle")"; then
+    fail '无法查询 Electron 内嵌摘要状态；不修改应用（若首次卡住，请检查网络或配置 npm 镜像后重试）。'
   fi
   printf '%s\n' "$status"
   [[ "$status" == 'Integrity digest is OFF' ]] || fail '内嵌摘要已启用或状态未知，本版本不支持；不会关闭任何校验。'
@@ -79,7 +79,7 @@ NODEHASH
 }
 [[ "$(header_hash "$ASAR")" == "$original_hash" ]] || fail '官方 ASAR 头部校验值与 Info.plist 不一致。'
 echo "原版 ASAR SHA256（头部）：$original_hash"
-[[ "$original_hash" == 7d06ffb61a7d30cfdf572c22c0d994c8164cc3caf1112a2c9cc6294330717099 ]] || fail "该 2.41.3 构建与已分析的 ASAR 不同，需重新适配。"
+[[ "$original_hash" == 32761dc3c8fffe169b1dc5b2bc799d9863ae9dc7ef17d1cb86452da50c28349e ]] || fail "该 2.42.0 构建与已分析的 ASAR 不同，需重新适配。"
 if [[ -d "$DEST" && -f "$DEST/Contents/Info.plist" ]]; then echo "现有中文版：$(plist_get "$DEST/Contents/Info.plist" CFBundleShortVersionString || true)（安装时完整备份）"; fi
 if [[ "$MODE" == --install ]]; then [[ "$EUID" != 0 ]] || fail "请勿使用 sudo 运行整个脚本"; check_stopped; fi
 
